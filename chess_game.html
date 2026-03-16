@@ -1,0 +1,1199 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Fraunces:wght@700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#060b14;--surface:#0d1520;--surface2:#111d2e;--border:#1a2d42;--accent:#00d4aa;--accent2:#ff6b35;--accent3:#7c9eff;--accent4:#f5c842;--text:#e8f0fe;--muted:#5a7a99;--card:#0a1828}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* LOGIN */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;max-width:420px;text-align:center}
+.login-logo{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--text);margin-bottom:.2rem}
+.login-logo span{color:var(--accent)}
+.login-sub{color:var(--muted);font-size:.85rem;margin-bottom:2rem}
+.field{text-align:left;margin-bottom:1.1rem}
+.field label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.06em}
+.field input{width:100%;padding:.72rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:.2s}
+.field input:focus{border-color:var(--accent)}
+.login-btn{width:100%;padding:.85rem;background:var(--accent);color:#060b14;border:none;border-radius:12px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:.2s;letter-spacing:.01em}
+.login-btn:hover{background:#00bfa0}
+.login-icon{width:56px;height:56px;border-radius:14px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1.5rem}
+
+/* LAYOUT */
+#app{display:none;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1.5rem 1rem;flex-shrink:0}
+.logo{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--text);margin-bottom:2rem;padding:.4rem .6rem}
+.logo span{color:var(--accent)}
+.nav-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:.4rem .6rem;margin-bottom:.2rem;margin-top:.8rem}
+.nav-item{display:flex;align-items:center;gap:10px;padding:.62rem .75rem;border-radius:10px;cursor:pointer;font-size:.86rem;color:var(--muted);transition:.15s;margin-bottom:.15rem;user-select:none}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:rgba(0,212,170,.12);color:var(--accent)}
+.nav-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.sidebar-bottom{margin-top:auto}
+.rating-bar-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.7rem .8rem;margin-bottom:.8rem}
+.rating-label{display:flex;justify-content:space-between;font-size:.73rem;color:var(--muted);margin-bottom:.4rem}
+.rating-bar{height:5px;background:var(--border);border-radius:10px;overflow:hidden}
+.rating-fill{height:100%;background:var(--accent4);border-radius:10px;width:72%}
+.user-chip{display:flex;align-items:center;gap:10px;padding:.6rem .75rem;border-radius:10px;background:var(--surface2);cursor:pointer}
+.uavatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#060b14;flex-shrink:0}
+.uname{font-size:.82rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urole{font-size:.7rem;color:var(--muted)}
+.logout-btn{font-size:13px;cursor:pointer;color:var(--muted);background:none;border:none;transition:.15s;flex-shrink:0}
+.logout-btn:hover{color:var(--accent2)}
+
+.main{flex:1;padding:2rem;overflow-y:auto;min-width:0}
+.page{display:none}
+.page.active{display:block}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem}
+.topbar h2{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700}
+.topbar-sub{font-size:.82rem;color:var(--muted);margin-bottom:3px}
+.notif-btn{position:relative;cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.nbadge{position:absolute;top:-4px;right:-4px;background:var(--accent2);color:#fff;width:16px;height:16px;border-radius:50%;font-size:.6rem;display:flex;align-items:center;justify-content:center}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.ctitle{font-family:'Fraunces',serif;font-size:.92rem;font-weight:700}
+.cact{font-size:.74rem;color:var(--accent);cursor:pointer}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.three-col{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1rem}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.3rem}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1rem;position:relative;overflow:hidden}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.sc1::after{background:var(--accent)}.sc2::after{background:var(--accent3)}.sc3::after{background:var(--accent2)}.sc4::after{background:var(--accent4)}
+.sc-lbl{font-size:.72rem;color:var(--muted);margin-bottom:.35rem}
+.sc-val{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700}
+.sc-sub{font-size:.7rem;color:var(--muted);margin-top:.15rem}
+.sc-ico{position:absolute;top:.9rem;right:.9rem;font-size:1.3rem;opacity:.25}
+
+/* TOGGLE */
+.toggle{width:38px;height:20px;border-radius:10px;background:var(--border);position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
+.toggle.on{background:var(--accent)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on::after{left:20px}
+
+/* CHESS BOARD */
+.chess-layout{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.board-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;display:inline-block}
+.board-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.opponent-info{display:flex;align-items:center;gap:8px}
+.opp-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent4));display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#060b14}
+.opp-name{font-size:.82rem;font-weight:500}
+.opp-rating{font-size:.7rem;color:var(--muted)}
+.timer-pill{padding:.25rem .7rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--accent4);letter-spacing:.04em;min-width:64px;text-align:center}
+.timer-pill.active{background:rgba(0,212,170,.12);border-color:var(--accent);color:var(--accent)}
+.timer-pill.low{background:rgba(255,107,53,.12);border-color:var(--accent2);color:var(--accent2)}
+.board-coords-wrap{display:flex}
+.rank-coords{display:flex;flex-direction:column;justify-content:space-around;padding-right:6px;height:400px}
+.rank-coord{font-size:.65rem;color:var(--muted);text-align:center;height:50px;display:flex;align-items:center;justify-content:center}
+.board-col{display:flex;flex-direction:column}
+.file-coords{display:flex;justify-content:space-around;padding-top:6px;width:400px}
+.file-coord{font-size:.65rem;color:var(--muted);text-align:center;width:50px}
+#chess-board{display:grid;grid-template-columns:repeat(8,50px);grid-template-rows:repeat(8,50px);border:2px solid var(--border);border-radius:6px;overflow:hidden}
+.sq{width:50px;height:50px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.12s;font-size:1.6rem;user-select:none}
+.sq.light{background:#1e3a5f}
+.sq.dark{background:#0d1e33}
+.sq:hover{filter:brightness(1.3)}
+.sq.selected{background:rgba(0,212,170,.35)!important;box-shadow:inset 0 0 0 2px var(--accent)}
+.sq.valid-move::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(0,212,170,.45)}
+.sq.valid-capture{background:rgba(255,107,53,.25)!important;box-shadow:inset 0 0 0 2px var(--accent2)}
+.sq.last-move{background:rgba(124,158,255,.2)!important}
+.sq.in-check{background:rgba(255,107,53,.5)!important}
+.piece{font-size:1.7rem;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.board-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.8rem}
+
+/* SIDE PANELS */
+.chess-side{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.move-list{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem}
+.move-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.move-table th{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:.3rem .4rem;text-align:left;border-bottom:1px solid var(--border)}
+.move-table td{padding:.28rem .4rem;border-bottom:1px solid rgba(26,45,66,.5)}
+.move-table tr:last-child td{border-bottom:none}
+.move-num{color:var(--muted);font-size:.74rem}
+.move-cell{cursor:pointer;border-radius:4px;padding:.2rem .3rem;transition:.1s}
+.move-cell:hover{background:var(--surface2);color:var(--accent)}
+.move-cell.current{background:rgba(0,212,170,.15);color:var(--accent)}
+.captured-row{display:flex;flex-wrap:wrap;gap:2px;min-height:22px}
+.cap-piece{font-size:1.05rem;line-height:1}
+
+/* GAME CONTROLS */
+.game-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.gbtn{flex:1;padding:.55rem .5rem;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:.78rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:.15s;text-align:center}
+.gbtn:hover{border-color:var(--accent);color:var(--accent)}
+.gbtn.danger:hover{border-color:var(--accent2);color:var(--accent2)}
+.gbtn.primary{background:var(--accent);border-color:var(--accent);color:#060b14;font-weight:700}
+.gbtn.primary:hover{background:#00bfa0}
+
+/* GAME MODE CARDS */
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1rem}
+.mode-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem;cursor:pointer;transition:.15s;text-align:center}
+.mode-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mode-card.active-mode{border-color:var(--accent);background:rgba(0,212,170,.07)}
+.mode-icon{font-size:1.8rem;margin-bottom:.6rem}
+.mode-title{font-size:.88rem;font-weight:500;margin-bottom:.2rem}
+.mode-desc{font-size:.72rem;color:var(--muted)}
+
+/* OPPONENT LIST */
+.opp-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.85rem;margin-bottom:.65rem;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+.opp-item:hover{border-color:var(--accent3)}
+.opp-item:last-child{margin-bottom:0}
+.opp-ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:#060b14;flex-shrink:0}
+.opp-meta{flex:1;min-width:0}
+.opp-nm{font-size:.84rem;font-weight:500}
+.opp-rt{font-size:.71rem;color:var(--muted);margin-top:1px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.offline-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0}
+
+/* HISTORY */
+.hist-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.85rem;margin-bottom:.65rem;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+.hist-item:hover{border-color:var(--accent3)}
+.hist-res{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.hist-w{background:rgba(0,212,170,.15);color:var(--accent)}
+.hist-l{background:rgba(255,107,53,.15);color:var(--accent2)}
+.hist-d{background:rgba(124,158,255,.15);color:var(--accent3)}
+.hist-meta{flex:1;min-width:0}
+.hist-opp{font-size:.83rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-dt{font-size:.71rem;color:var(--muted);margin-top:1px}
+.hist-moves{font-size:.7rem;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* LEADERBOARD */
+.lb-row{display:flex;align-items:center;gap:10px;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{font-size:.78rem;color:var(--muted);width:22px;text-align:center;flex-shrink:0}
+.lb-rank.top{color:var(--accent4);font-weight:700}
+.lb-ava{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#060b14;flex-shrink:0}
+.lb-name{font-size:.82rem;flex:1}
+.lb-elo{font-family:'Fraunces',serif;font-size:.88rem;font-weight:700;color:var(--accent4)}
+
+/* ANALYSIS */
+.eval-bar-wrap{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+.eval-bar{height:12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;overflow:hidden;display:flex}
+.eval-white{background:#e8f0fe;transition:.5s}
+.eval-black{background:#1a2d42;transition:.5s}
+.eval-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted)}
+.engine-line{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;margin-bottom:.5rem;font-size:.78rem;font-family:monospace}
+.engine-score{color:var(--accent);margin-right:8px;font-weight:700}
+
+/* SETTINGS */
+.settings-section{margin-bottom:1.5rem}
+.ssec-title{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:none}
+.slbl{font-size:.85rem}
+.ssub{font-size:.74rem;color:var(--muted)}
+
+/* GAME STATUS BANNER */
+.status-banner{padding:.55rem 1rem;border-radius:10px;font-size:.82rem;font-weight:500;text-align:center;margin-bottom:.8rem;display:none}
+.status-banner.visible{display:block}
+.status-banner.info{background:rgba(124,158,255,.12);border:1px solid rgba(124,158,255,.3);color:var(--accent3)}
+.status-banner.success{background:rgba(0,212,170,.12);border:1px solid rgba(0,212,170,.3);color:var(--accent)}
+.status-banner.danger{background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.3);color:var(--accent2)}
+
+/* PROMOTION MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,11,20,.8);display:flex;align-items:center;justify-content:center;z-index:1000;display:none}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.5rem;text-align:center;min-width:280px}
+.modal-title{font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:1rem}
+.promo-pieces{display:flex;gap:.8rem;justify-content:center;margin-bottom:.5rem}
+.promo-sq{width:54px;height:54px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;transition:.15s}
+.promo-sq:hover{border-color:var(--accent);background:rgba(0,212,170,.1)}
+</style>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-icon">♟</div>
+    <div class="login-logo">Chess<span>Arena</span></div>
+    <div class="login-sub">Play, analyze, and improve your game</div>
+    <div class="field"><label>Username</label><input type="text" value="magnus_jr"/></div>
+    <div class="field"><label>Password</label><input type="password" value="password"/></div>
+    <button class="login-btn" onclick="doLogin()">Enter arena →</button>
+  </div>
+</div>
+
+<!-- PROMOTION MODAL -->
+<div class="modal-overlay" id="promo-modal">
+  <div class="modal-box">
+    <div class="modal-title">Promote Pawn</div>
+    <div class="promo-pieces" id="promo-choices"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="logo">Chess<span>Arena</span> ♟</div>
+      <div class="nav-label">Play</div>
+      <div class="nav-item active" data-page="play"><span class="nav-icon">♞</span> Play Game</div>
+      <div class="nav-item" data-page="challenge"><span class="nav-icon">⚔</span> Challenge</div>
+      <div class="nav-item" data-page="analysis"><span class="nav-icon">◎</span> Analysis</div>
+      <div class="nav-label">Compete</div>
+      <div class="nav-item" data-page="history"><span class="nav-icon">▣</span> Game History</div>
+      <div class="nav-item" data-page="leaderboard"><span class="nav-icon">◆</span> Leaderboard</div>
+      <div class="nav-label">Account</div>
+      <div class="nav-item" data-page="profile"><span class="nav-icon">◐</span> My Profile</div>
+      <div class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</div>
+      <div class="sidebar-bottom">
+        <div class="rating-bar-wrap">
+          <div class="rating-label"><span>Rating · Intermediate</span><span>1 428 ELO</span></div>
+          <div class="rating-bar"><div class="rating-fill"></div></div>
+        </div>
+        <div class="user-chip">
+          <div class="uavatar">MJ</div>
+          <div style="flex:1;min-width:0"><div class="uname">magnus_jr</div><div class="urole">Blitz · 64 games</div></div>
+          <button class="logout-btn" onclick="doLogout()">⏏</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <!-- ======= PLAY PAGE ======= -->
+      <div class="page active" id="page-play">
+        <div class="topbar">
+          <div><div class="topbar-sub">Your move</div><h2>Play Game</h2></div>
+          <div class="notif-btn"><span>🔔</span><span class="nbadge">2</span></div>
+        </div>
+
+        <!-- Time Controls Row -->
+        <div class="mode-grid" style="margin-bottom:1rem;grid-template-columns:repeat(5,1fr)">
+          <div class="mode-card active-mode" id="tc-bullet" onclick="setTimeControl('1+0','Bullet',this)">
+            <div class="mode-icon">⚡</div>
+            <div class="mode-title">Bullet</div>
+            <div class="mode-desc">1 + 0</div>
+          </div>
+          <div class="mode-card" id="tc-blitz3" onclick="setTimeControl('3+2','Blitz',this)">
+            <div class="mode-icon">🔥</div>
+            <div class="mode-title">Blitz</div>
+            <div class="mode-desc">3 + 2</div>
+          </div>
+          <div class="mode-card" id="tc-blitz5" onclick="setTimeControl('5+0','Blitz',this)">
+            <div class="mode-icon">⏱</div>
+            <div class="mode-title">Blitz</div>
+            <div class="mode-desc">5 + 0</div>
+          </div>
+          <div class="mode-card" id="tc-rapid" onclick="setTimeControl('10+5','Rapid',this)">
+            <div class="mode-icon">🕐</div>
+            <div class="mode-title">Rapid</div>
+            <div class="mode-desc">10 + 5</div>
+          </div>
+          <div class="mode-card" id="tc-classic" onclick="setTimeControl('30+0','Classical',this)">
+            <div class="mode-icon">♟</div>
+            <div class="mode-title">Classical</div>
+            <div class="mode-desc">30 + 0</div>
+          </div>
+        </div>
+
+        <div class="chess-layout">
+          <!-- BOARD -->
+          <div class="board-wrap">
+            <!-- Opponent row -->
+            <div class="board-header">
+              <div class="opponent-info">
+                <div class="opp-avatar">AI</div>
+                <div>
+                  <div class="opp-name">ChessBot Alpha</div>
+                  <div class="opp-rating">ELO 1520 · ♟ Black</div>
+                </div>
+              </div>
+              <div class="timer-pill" id="timer-black">2:00</div>
+            </div>
+            <!-- Captured by white (pieces taken from black) -->
+            <div style="margin-bottom:.4rem">
+              <div class="captured-row" id="cap-by-white"></div>
+            </div>
+
+            <!-- Board -->
+            <div class="board-coords-wrap">
+              <div class="rank-coords" id="rank-coords"></div>
+              <div class="board-col">
+                <div id="chess-board"></div>
+                <div class="file-coords" id="file-coords"></div>
+              </div>
+            </div>
+
+            <!-- Captured by black -->
+            <div style="margin-top:.4rem">
+              <div class="captured-row" id="cap-by-black"></div>
+            </div>
+            <!-- Player row -->
+            <div class="board-header" style="margin-top:.8rem;margin-bottom:0">
+              <div class="opponent-info">
+                <div class="uavatar">MJ</div>
+                <div>
+                  <div class="opp-name">magnus_jr (You)</div>
+                  <div class="opp-rating">ELO 1428 · ♙ White</div>
+                </div>
+              </div>
+              <div class="timer-pill active" id="timer-white">2:00</div>
+            </div>
+          </div>
+
+          <!-- SIDE PANEL -->
+          <div class="chess-side">
+            <!-- Status -->
+            <div class="status-banner info visible" id="status-banner">White to move — your turn</div>
+
+            <!-- Game controls -->
+            <div class="card" style="padding:.9rem">
+              <div class="card-hd"><span class="ctitle">Controls</span></div>
+              <div class="game-btns">
+                <div class="gbtn" onclick="undoMove()">↩ Undo</div>
+                <div class="gbtn" onclick="flipBoard()">⇅ Flip</div>
+                <div class="gbtn" onclick="offerDraw()">½ Draw</div>
+                <div class="gbtn danger" onclick="resignGame()">✕ Resign</div>
+              </div>
+              <div style="margin-top:.7rem">
+                <div class="gbtn primary" onclick="newGame()" style="display:block;text-align:center">▶ New Game</div>
+              </div>
+            </div>
+
+            <!-- Move list -->
+            <div class="move-list" style="max-height:220px;overflow-y:auto">
+              <div class="card-hd"><span class="ctitle">Moves</span><span class="cact" onclick="copyPGN()">Copy PGN</span></div>
+              <table class="move-table">
+                <thead><tr><th>#</th><th>White</th><th>Black</th></tr></thead>
+                <tbody id="move-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Engine eval -->
+            <div class="card" style="padding:.9rem">
+              <div class="card-hd"><span class="ctitle">Evaluation</span><span id="eval-score" style="font-family:'Fraunces',serif;color:var(--accent4);font-size:.88rem">+0.0</span></div>
+              <div class="eval-bar-wrap">
+                <div class="eval-bar">
+                  <div class="eval-white" id="eval-white-bar" style="width:50%"></div>
+                  <div class="eval-black" id="eval-black-bar" style="width:50%"></div>
+                </div>
+                <div class="eval-label"><span>White</span><span>Black</span></div>
+              </div>
+              <div class="engine-line" id="engine-line"><span class="engine-score">Best:</span> <span id="best-line">e4 e5 Nf3</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= CHALLENGE PAGE ======= -->
+      <div class="page" id="page-challenge">
+        <div class="topbar"><div><div class="topbar-sub">Find an opponent</div><h2>Challenge</h2></div></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Online Players</span><span class="cact">Refresh</span></div>
+            <div class="opp-item">
+              <div class="opp-ava" style="background:linear-gradient(135deg,var(--accent),var(--accent3))">GK</div>
+              <div class="opp-meta"><div class="opp-nm">GrandKnight99</div><div class="opp-rt">ELO 1612 · Blitz specialist</div></div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="opp-item">
+              <div class="opp-ava" style="background:linear-gradient(135deg,var(--accent4),var(--accent2))">SP</div>
+              <div class="opp-meta"><div class="opp-nm">SilverPawn</div><div class="opp-rt">ELO 1389 · Rapid player</div></div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="opp-item">
+              <div class="opp-ava" style="background:linear-gradient(135deg,var(--accent3),var(--accent))">RQ</div>
+              <div class="opp-meta"><div class="opp-nm">QueenRush</div><div class="opp-rt">ELO 1455 · Aggressive style</div></div>
+              <div class="online-dot"></div>
+            </div>
+            <div class="opp-item">
+              <div class="opp-ava" style="background:linear-gradient(135deg,#a855f7,var(--accent3))">DK</div>
+              <div class="opp-meta"><div class="opp-nm">DarkKing007</div><div class="opp-rt">ELO 1320 · Beginner friendly</div></div>
+              <div class="offline-dot"></div>
+            </div>
+            <div class="opp-item">
+              <div class="opp-ava" style="background:linear-gradient(135deg,var(--accent2),#f5c842)">EA</div>
+              <div class="opp-meta"><div class="opp-nm">EndgameAce</div><div class="opp-rt">ELO 1501 · Endgame expert</div></div>
+              <div class="online-dot"></div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:1rem">
+              <div class="card-hd"><span class="ctitle">Play vs Bot</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+                <div class="mode-card" style="padding:.8rem" onclick="startBotGame(1)">
+                  <div class="mode-icon">🟢</div>
+                  <div class="mode-title" style="font-size:.8rem">Novice</div>
+                  <div class="mode-desc">ELO ~600</div>
+                </div>
+                <div class="mode-card active-mode" style="padding:.8rem" onclick="startBotGame(2)">
+                  <div class="mode-icon">🟡</div>
+                  <div class="mode-title" style="font-size:.8rem">Intermediate</div>
+                  <div class="mode-desc">ELO ~1200</div>
+                </div>
+                <div class="mode-card" style="padding:.8rem" onclick="startBotGame(3)">
+                  <div class="mode-icon">🟠</div>
+                  <div class="mode-title" style="font-size:.8rem">Advanced</div>
+                  <div class="mode-desc">ELO ~1800</div>
+                </div>
+                <div class="mode-card" style="padding:.8rem" onclick="startBotGame(4)">
+                  <div class="mode-icon">🔴</div>
+                  <div class="mode-title" style="font-size:.8rem">Master</div>
+                  <div class="mode-desc">ELO ~2400</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-hd"><span class="ctitle">Quick Pair</span></div>
+              <p style="font-size:.8rem;color:var(--muted);margin-bottom:.8rem">Find a random opponent at your skill level instantly.</p>
+              <div class="gbtn primary" style="display:block;text-align:center;padding:.7rem;cursor:pointer" onclick="quickPair()">⚡ Quick Match (Blitz 5+0)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= ANALYSIS PAGE ======= -->
+      <div class="page" id="page-analysis">
+        <div class="topbar"><div><div class="topbar-sub">Improve your play</div><h2>Analysis Board</h2></div></div>
+        <div class="three-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Position Insights</span><span class="cact">Load PGN</span></div>
+            <div class="eval-bar-wrap">
+              <div class="eval-bar" style="height:16px">
+                <div class="eval-white" style="width:62%"></div>
+                <div class="eval-black" style="width:38%"></div>
+              </div>
+              <div class="eval-label"><span>White 62%</span><span>Black 38%</span></div>
+            </div>
+            <div style="margin-top:.8rem">
+              <div class="engine-line"><span class="engine-score">+1.8</span>1.e4 e5 2.Nf3 Nc6 3.Bc4</div>
+              <div class="engine-line"><span class="engine-score">+1.2</span>1.d4 Nf6 2.c4 g6 3.Nc3</div>
+              <div class="engine-line"><span class="engine-score">+0.8</span>1.Nf3 d5 2.d4 Nf6 3.e3</div>
+            </div>
+            <div style="margin-top:.8rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center">
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem">
+                <div style="font-size:.68rem;color:var(--muted)">Accuracy</div>
+                <div style="font-family:'Fraunces',serif;font-size:1.2rem;color:var(--accent)">88%</div>
+              </div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem">
+                <div style="font-size:.68rem;color:var(--muted)">Blunders</div>
+                <div style="font-family:'Fraunces',serif;font-size:1.2rem;color:var(--accent2)">1</div>
+              </div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem">
+                <div style="font-size:.68rem;color:var(--muted)">Mistakes</div>
+                <div style="font-family:'Fraunces',serif;font-size:1.2rem;color:var(--accent4)">3</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:1rem">
+              <div class="card-hd"><span class="ctitle">Opening Database</span></div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.7rem;margin-bottom:.5rem">
+                <div style="font-size:.78rem;font-weight:500;margin-bottom:2px">Ruy Lopez</div>
+                <div style="font-size:.7rem;color:var(--muted)">1.e4 e5 2.Nf3 Nc6 3.Bb5 · White win 55%</div>
+              </div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.7rem;margin-bottom:.5rem">
+                <div style="font-size:.78rem;font-weight:500;margin-bottom:2px">Sicilian Defense</div>
+                <div style="font-size:.7rem;color:var(--muted)">1.e4 c5 · Black win 52%</div>
+              </div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.7rem">
+                <div style="font-size:.78rem;font-weight:500;margin-bottom:2px">Queen's Gambit</div>
+                <div style="font-size:.7rem;color:var(--muted)">1.d4 d5 2.c4 · White win 53%</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-hd"><span class="ctitle">Tactics Trainer</span></div>
+              <p style="font-size:.8rem;color:var(--muted);margin-bottom:.8rem">Solve puzzles to sharpen your tactical vision.</p>
+              <div class="gbtn primary" style="display:block;text-align:center;padding:.7rem;cursor:pointer">🧩 Start Puzzle</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= HISTORY PAGE ======= -->
+      <div class="page" id="page-history">
+        <div class="topbar"><div><div class="topbar-sub">Your past battles</div><h2>Game History</h2></div></div>
+        <div class="stats-row">
+          <div class="scard sc1"><span class="sc-ico">♟</span><div class="sc-lbl">Total games</div><div class="sc-val">64</div><div class="sc-sub">+8 this week</div></div>
+          <div class="scard sc2"><span class="sc-ico">✓</span><div class="sc-lbl">Wins</div><div class="sc-val">34</div><div class="sc-sub">53% win rate</div></div>
+          <div class="scard sc3"><span class="sc-ico">✗</span><div class="sc-lbl">Losses</div><div class="sc-val">22</div><div class="sc-sub">34% loss rate</div></div>
+          <div class="scard sc4"><span class="sc-ico">½</span><div class="sc-lbl">Draws</div><div class="sc-val">8</div><div class="sc-sub">13% draw rate</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Recent Games</span><span class="cact">See all</span></div>
+            <div class="hist-item"><div class="hist-res hist-w">W</div><div class="hist-meta"><div class="hist-opp">vs GrandKnight99</div><div class="hist-dt">Today · Blitz 5+0</div></div><div class="hist-moves">42 moves</div></div>
+            <div class="hist-item"><div class="hist-res hist-l">L</div><div class="hist-meta"><div class="hist-opp">vs SilverPawn</div><div class="hist-dt">Yesterday · Blitz 3+2</div></div><div class="hist-moves">31 moves</div></div>
+            <div class="hist-item"><div class="hist-res hist-w">W</div><div class="hist-meta"><div class="hist-opp">vs ChessBot Alpha</div><div class="hist-dt">2 days ago · Rapid 10+5</div></div><div class="hist-moves">58 moves</div></div>
+            <div class="hist-item"><div class="hist-res hist-d">D</div><div class="hist-meta"><div class="hist-opp">vs EndgameAce</div><div class="hist-dt">3 days ago · Blitz 5+0</div></div><div class="hist-moves">67 moves</div></div>
+            <div class="hist-item"><div class="hist-res hist-w">W</div><div class="hist-meta"><div class="hist-opp">vs QueenRush</div><div class="hist-dt">4 days ago · Bullet 1+0</div></div><div class="hist-moves">24 moves</div></div>
+            <div class="hist-item"><div class="hist-res hist-l">L</div><div class="hist-meta"><div class="hist-opp">vs DarkKing007</div><div class="hist-dt">5 days ago · Blitz 5+0</div></div><div class="hist-moves">19 moves</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Rating History</span></div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;margin-bottom:.8rem">
+              <div style="font-size:.72rem;color:var(--muted);margin-bottom:.3rem">Current ELO</div>
+              <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:700;color:var(--accent4)">1 428</div>
+              <div style="font-size:.75rem;color:var(--accent);margin-top:.2rem">▲ +46 this month</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem;text-align:center">
+                <div style="font-size:.68rem;color:var(--muted)">Best Rating</div>
+                <div style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--accent4)">1 487</div>
+              </div>
+              <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem;text-align:center">
+                <div style="font-size:.68rem;color:var(--muted)">Win streak</div>
+                <div style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--accent)">3 🔥</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= LEADERBOARD PAGE ======= -->
+      <div class="page" id="page-leaderboard">
+        <div class="topbar"><div><div class="topbar-sub">Top players this season</div><h2>Leaderboard</h2></div></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Blitz Rankings</span><span class="cact">This month</span></div>
+            <div class="lb-row"><div class="lb-rank top">1</div><div class="lb-ava" style="background:linear-gradient(135deg,var(--accent4),var(--accent2))">IM</div><div class="lb-name">ImmortalMove</div><div class="lb-elo">2 341</div></div>
+            <div class="lb-row"><div class="lb-rank top">2</div><div class="lb-ava" style="background:linear-gradient(135deg,var(--accent3),var(--accent))">RK</div><div class="lb-name">RookieKing</div><div class="lb-elo">2 189</div></div>
+            <div class="lb-row"><div class="lb-rank top">3</div><div class="lb-ava" style="background:linear-gradient(135deg,var(--accent2),var(--accent4))">BQ</div><div class="lb-name">BishopQueen</div><div class="lb-elo">2 044</div></div>
+            <div class="lb-row"><div class="lb-rank">4</div><div class="lb-ava" style="background:linear-gradient(135deg,var(--accent),var(--accent3))">GK</div><div class="lb-name">GrandKnight99</div><div class="lb-elo">1 612</div></div>
+            <div class="lb-row"><div class="lb-rank">5</div><div class="lb-ava" style="background:linear-gradient(135deg,#a855f7,var(--accent3))">EA</div><div class="lb-name">EndgameAce</div><div class="lb-elo">1 501</div></div>
+            <div class="lb-row"><div class="lb-rank">6</div><div class="lb-ava" style="background:linear-gradient(135deg,var(--accent4),var(--accent))">RQ</div><div class="lb-name">QueenRush</div><div class="lb-elo">1 455</div></div>
+            <div class="lb-row" style="background:rgba(0,212,170,.05);border-radius:8px;padding:.35rem .4rem"><div class="lb-rank" style="color:var(--accent)">7</div><div class="lb-ava">MJ</div><div class="lb-name" style="color:var(--accent)">magnus_jr (You)</div><div class="lb-elo" style="color:var(--accent)">1 428</div></div>
+            <div class="lb-row"><div class="lb-rank">8</div><div class="lb-ava" style="background:linear-gradient(135deg,var(--accent3),var(--accent2))">SP</div><div class="lb-name">SilverPawn</div><div class="lb-elo">1 389</div></div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:1rem">
+              <div class="card-hd"><span class="ctitle">Your Rank</span></div>
+              <div style="text-align:center;padding:.5rem 0">
+                <div style="font-family:'Fraunces',serif;font-size:3rem;font-weight:700;color:var(--accent)">#7</div>
+                <div style="font-size:.8rem;color:var(--muted)">Top 12% of all players</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-hd"><span class="ctitle">Achievements</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+                <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center">
+                  <div style="font-size:1.5rem;margin-bottom:.3rem">🏆</div>
+                  <div style="font-size:.75rem;font-weight:500">First Win</div>
+                  <div style="font-size:.68rem;color:var(--muted)">Earned</div>
+                </div>
+                <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center">
+                  <div style="font-size:1.5rem;margin-bottom:.3rem">🔥</div>
+                  <div style="font-size:.75rem;font-weight:500">Hot Streak</div>
+                  <div style="font-size:.68rem;color:var(--muted)">Earned</div>
+                </div>
+                <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center;opacity:.4">
+                  <div style="font-size:1.5rem;margin-bottom:.3rem">👑</div>
+                  <div style="font-size:.75rem;font-weight:500">Top 10</div>
+                  <div style="font-size:.68rem;color:var(--muted)">Locked</div>
+                </div>
+                <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center;opacity:.4">
+                  <div style="font-size:1.5rem;margin-bottom:.3rem">⚔</div>
+                  <div style="font-size:.75rem;font-weight:500">100 Games</div>
+                  <div style="font-size:.68rem;color:var(--muted)">64/100</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= PROFILE PAGE ======= -->
+      <div class="page" id="page-profile">
+        <div class="topbar"><div><div class="topbar-sub">Your chess identity</div><h2>My Profile</h2></div></div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Stats Overview</span></div>
+            <div class="stats-row" style="grid-template-columns:1fr 1fr;margin-bottom:.8rem">
+              <div class="scard sc1"><div class="sc-lbl">Games</div><div class="sc-val">64</div></div>
+              <div class="scard sc2"><div class="sc-lbl">Win %</div><div class="sc-val">53%</div></div>
+              <div class="scard sc3"><div class="sc-lbl">Avg moves</div><div class="sc-val">38</div></div>
+              <div class="scard sc4"><div class="sc-lbl">Best streak</div><div class="sc-val">5</div></div>
+            </div>
+            <div style="display:grid;gap:.5rem">
+              <div style="display:flex;align-items:center;gap:10px;padding:.4rem 0;border-bottom:1px solid var(--border)">
+                <div style="font-size:.82rem;flex:1">Favorite opening</div>
+                <div style="font-size:.78rem;color:var(--accent3)">Ruy Lopez</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:.4rem 0;border-bottom:1px solid var(--border)">
+                <div style="font-size:.82rem;flex:1">Best time control</div>
+                <div style="font-size:.78rem;color:var(--accent3)">Blitz 5+0</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:.4rem 0">
+                <div style="font-size:.82rem;flex:1">Member since</div>
+                <div style="font-size:.78rem;color:var(--muted)">Jan 2025</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="ctitle">Rating Progress</span></div>
+            <div style="display:grid;gap:.5rem">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:.8rem;color:var(--muted)">Bullet</div>
+                <div style="font-family:'Fraunces',serif;font-size:1rem;color:var(--accent4)">1 312</div>
+              </div>
+              <div style="height:5px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:.4rem"><div style="width:55%;height:100%;background:var(--accent2);border-radius:10px"></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:.8rem;color:var(--muted)">Blitz</div>
+                <div style="font-family:'Fraunces',serif;font-size:1rem;color:var(--accent4)">1 428</div>
+              </div>
+              <div style="height:5px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:.4rem"><div style="width:72%;height:100%;background:var(--accent4);border-radius:10px"></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:.8rem;color:var(--muted)">Rapid</div>
+                <div style="font-family:'Fraunces',serif;font-size:1rem;color:var(--accent4)">1 391</div>
+              </div>
+              <div style="height:5px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:.4rem"><div style="width:64%;height:100%;background:var(--accent3);border-radius:10px"></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:.8rem;color:var(--muted)">Classical</div>
+                <div style="font-family:'Fraunces',serif;font-size:1rem;color:var(--accent4)">1 510</div>
+              </div>
+              <div style="height:5px;background:var(--border);border-radius:10px;overflow:hidden"><div style="width:80%;height:100%;background:var(--accent);border-radius:10px"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= SETTINGS PAGE ======= -->
+      <div class="page" id="page-settings">
+        <div class="topbar"><div><div class="topbar-sub">Your preferences</div><h2>Settings</h2></div></div>
+        <div class="card" style="max-width:600px">
+          <div class="settings-section"><div class="ssec-title">Account</div>
+            <div class="setting-row"><div><div class="slbl">Username</div><div class="ssub">magnus_jr</div></div><span class="cact">Edit</span></div>
+            <div class="setting-row"><div><div class="slbl">Preferred time control</div><div class="ssub">Blitz 5+0</div></div><span class="cact">Edit</span></div>
+          </div>
+          <div class="settings-section"><div class="ssec-title">Board</div>
+            <div class="setting-row"><div><div class="slbl">Show coordinates</div><div class="ssub">Display rank & file labels</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">Highlight last move</div><div class="ssub">Highlight previous move</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">Show valid moves</div><div class="ssub">Highlight legal squares</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">Sound effects</div><div class="ssub">Move, capture, check sounds</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="settings-section"><div class="ssec-title">Engine</div>
+            <div class="setting-row"><div><div class="slbl">Show evaluation bar</div><div class="ssub">Real-time position eval</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="setting-row"><div><div class="slbl">Best move hints</div><div class="ssub">Show engine suggestions</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="settings-section"><div class="ssec-title">Account</div>
+            <div class="setting-row"><div><div class="slbl" style="color:var(--accent2)">Sign out</div></div><button style="padding:.35rem .9rem;font-size:.8rem;border:1px solid var(--accent2);border-radius:8px;color:var(--accent2);background:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif" onclick="doLogout()">Logout</button></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /layout -->
+</div><!-- /app -->
+
+<script>
+// ============================
+// CHESS ENGINE (full legal move gen)
+// ============================
+const PIECE_UNICODE = {
+  wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',
+  bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'
+};
+const PIECE_VALUES = {P:1,N:3,B:3,R:5,Q:9,K:100};
+
+let board = [], turn = 'w', selected = null, validMoves = [];
+let moveHistory = [], capturedByWhite = [], capturedByBlack = [];
+let lastMove = null, gameOver = false, flipped = false;
+let enPassantTarget = null;
+let castlingRights = {wK:true,wQ:true,bK:true,bQ:true};
+let promoCallback = null;
+let timerWhite = 120, timerBlack = 120, activeTimer = 'w', timerInterval = null;
+let botLevel = 2;
+
+function initBoard(){
+  board = Array(8).fill(null).map(()=>Array(8).fill(null));
+  const backRank = ['R','N','B','Q','K','B','N','R'];
+  for(let c=0;c<8;c++){
+    board[0][c]='b'+backRank[c];
+    board[1][c]='bP';
+    board[6][c]='wP';
+    board[7][c]='w'+backRank[c];
+  }
+  turn='w'; selected=null; validMoves=[]; moveHistory=[];
+  capturedByWhite=[]; capturedByBlack=[];
+  lastMove=null; gameOver=false; enPassantTarget=null;
+  castlingRights={wK:true,wQ:true,bK:true,bQ:true};
+  stopTimer();
+  timerWhite=120; timerBlack=120;
+  updateTimerDisplay();
+  startTimer();
+  renderBoard(); renderMoveList(); renderCaptured();
+  setBanner('White to move — your turn','info');
+  updateEval();
+}
+
+function renderBoard(){
+  const el=document.getElementById('chess-board');
+  if(!el) return;
+  el.innerHTML='';
+  const files=['a','b','c','d','e','f','g','h'];
+  const rankCoords=document.getElementById('rank-coords');
+  const fileCoords=document.getElementById('file-coords');
+  if(rankCoords){
+    rankCoords.innerHTML='';
+    for(let r=0;r<8;r++){
+      const d=document.createElement('div');
+      d.className='rank-coord';
+      d.textContent=flipped?r+1:8-r;
+      rankCoords.appendChild(d);
+    }
+  }
+  if(fileCoords){
+    fileCoords.innerHTML='';
+    for(let c=0;c<8;c++){
+      const d=document.createElement('div');
+      d.className='file-coord';
+      d.textContent=flipped?files[7-c]:files[c];
+      fileCoords.appendChild(d);
+    }
+  }
+  for(let rr=0;rr<8;rr++){
+    for(let cc=0;cc<8;cc++){
+      const r=flipped?7-rr:rr, c=flipped?7-cc:cc;
+      const sq=document.createElement('div');
+      const isLight=(r+c)%2===0;
+      sq.className='sq '+(isLight?'light':'dark');
+      sq.dataset.r=r; sq.dataset.c=c;
+      if(lastMove&&((lastMove.fr===r&&lastMove.fc===c)||(lastMove.tr===r&&lastMove.tc===c)))sq.classList.add('last-move');
+      const isSelected=selected&&selected[0]===r&&selected[1]===c;
+      if(isSelected)sq.classList.add('selected');
+      const isValid=validMoves.some(m=>m[0]===r&&m[1]===c);
+      const piece=board[r][c];
+      if(isValid){
+        if(piece&&piece[0]!==turn)sq.classList.add('valid-capture');
+        else sq.classList.add('valid-move');
+      }
+      if(piece){
+        const p=document.createElement('div');
+        p.className='piece';
+        p.textContent=PIECE_UNICODE[piece]||'?';
+        sq.appendChild(p);
+      }
+      // Check highlight
+      if(piece&&piece[1]==='K'){
+        const kc=piece[0];
+        if(isInCheck(kc))sq.classList.add('in-check');
+      }
+      sq.addEventListener('click',()=>handleClick(r,c));
+      el.appendChild(sq);
+    }
+  }
+}
+
+function handleClick(r,c){
+  if(gameOver)return;
+  const piece=board[r][c];
+  if(selected){
+    const move=validMoves.find(m=>m[0]===r&&m[1]===c);
+    if(move){
+      executeMove(selected[0],selected[1],r,c,move[2]);
+      return;
+    }
+  }
+  if(piece&&piece[0]===turn){
+    selected=[r,c];
+    validMoves=getLegalMoves(r,c);
+    renderBoard();
+  } else {
+    selected=null; validMoves=[];
+    renderBoard();
+  }
+}
+
+function getLegalMoves(r,c){
+  const piece=board[r][c]; if(!piece)return[];
+  const color=piece[0], type=piece[1];
+  const pseudo=getPseudoMoves(r,c,color,type);
+  return pseudo.filter(([tr,tc,flag])=>{
+    const save=JSON.parse(JSON.stringify(board));
+    const saveEP=enPassantTarget, saveCR=JSON.parse(JSON.stringify(castlingRights));
+    applyMove(r,c,tr,tc,flag,false);
+    const inCheck=isInCheck(color);
+    board=save; enPassantTarget=saveEP;
+    castlingRights=saveCR;
+    return !inCheck;
+  });
+}
+
+function getPseudoMoves(r,c,color,type){
+  const moves=[];
+  const opp=color==='w'?'b':'w';
+  const push=(tr,tc,flag)=>{
+    if(tr>=0&&tr<8&&tc>=0&&tc<8)moves.push([tr,tc,flag||null]);
+  };
+  const slide=(dr,dc)=>{
+    let nr=r+dr,nc=c+dc;
+    while(nr>=0&&nr<8&&nc>=0&&nc<8){
+      if(board[nr][nc]){
+        if(board[nr][nc][0]===opp)push(nr,nc,'capture');
+        break;
+      }
+      push(nr,nc);
+      nr+=dr; nc+=dc;
+    }
+  };
+  if(type==='P'){
+    const dir=color==='w'?-1:1;
+    const startRow=color==='w'?6:1;
+    const promoRow=color==='w'?0:7;
+    if(!board[r+dir]?.[c]){
+      if(r+dir===promoRow)push(r+dir,c,'promo');
+      else push(r+dir,c);
+      if(r===startRow&&!board[r+2*dir]?.[c])push(r+2*dir,c,'double');
+    }
+    [-1,1].forEach(dc=>{
+      const nr=r+dir,nc=c+dc;
+      if(nr>=0&&nr<8&&nc>=0&&nc<8){
+        if(board[nr][nc]&&board[nr][nc][0]===opp){
+          if(nr===promoRow)push(nr,nc,'promo-capture');
+          else push(nr,nc,'capture');
+        }
+        if(enPassantTarget&&enPassantTarget[0]===nr&&enPassantTarget[1]===nc)
+          push(nr,nc,'en-passant');
+      }
+    });
+  } else if(type==='N'){
+    [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>{
+      const nr=r+dr,nc=c+dc;
+      if(nr>=0&&nr<8&&nc>=0&&nc<8&&board[nr][nc]?.[0]!==color)push(nr,nc);
+    });
+  } else if(type==='B'){
+    [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([dr,dc])=>slide(dr,dc));
+  } else if(type==='R'){
+    [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr,dc])=>slide(dr,dc));
+  } else if(type==='Q'){
+    [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr,dc])=>slide(dr,dc));
+  } else if(type==='K'){
+    [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr,dc])=>{
+      const nr=r+dr,nc=c+dc;
+      if(nr>=0&&nr<8&&nc>=0&&nc<8&&board[nr][nc]?.[0]!==color)push(nr,nc);
+    });
+    // Castling
+    const row=color==='w'?7:0;
+    if(r===row&&c===4&&!isInCheck(color)){
+      if(castlingRights[color+'K']&&!board[row][5]&&!board[row][6]&&board[row][7]===color+'R'){
+        if(!isSquareAttacked(row,5,opp)&&!isSquareAttacked(row,6,opp))push(row,6,'castle-k');
+      }
+      if(castlingRights[color+'Q']&&!board[row][3]&&!board[row][2]&&!board[row][1]&&board[row][0]===color+'R'){
+        if(!isSquareAttacked(row,3,opp)&&!isSquareAttacked(row,2,opp))push(row,2,'castle-q');
+      }
+    }
+  }
+  return moves.filter(([tr,tc])=>board[tr]?.[tc]?.[0]!==color);
+}
+
+function isSquareAttacked(r,c,byColor){
+  for(let rr=0;rr<8;rr++) for(let cc=0;cc<8;cc++){
+    const p=board[rr][cc];
+    if(p&&p[0]===byColor){
+      const ms=getPseudoMoves(rr,cc,byColor,p[1]);
+      if(ms.some(m=>m[0]===r&&m[1]===c))return true;
+    }
+  }
+  return false;
+}
+
+function isInCheck(color){
+  let kr=-1,kc=-1;
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++) if(board[r][c]===color+'K'){kr=r;kc=c;}
+  if(kr<0)return false;
+  return isSquareAttacked(kr,kc,color==='w'?'b':'w');
+}
+
+function applyMove(fr,fc,tr,tc,flag,record=true){
+  const piece=board[fr][fc];
+  const captured=board[tr][tc];
+  if(record&&captured){
+    if(piece[0]==='w')capturedByWhite.push(captured);
+    else capturedByBlack.push(captured);
+  }
+  board[tr][tc]=piece;
+  board[fr][fc]=null;
+  enPassantTarget=null;
+  if(flag==='double'){
+    const epRow=piece[0]==='w'?tr+1:tr-1;
+    enPassantTarget=[epRow,tc];
+  }
+  if(flag==='en-passant'){
+    const capRow=piece[0]==='w'?tr+1:tr-1;
+    if(record){
+      const epCap=board[capRow][tc];
+      if(epCap) capturedByBlack.push(epCap);
+    }
+    board[capRow][tc]=null;
+  }
+  if(flag==='castle-k'){const row=fr;board[row][5]=board[row][7];board[row][7]=null;}
+  if(flag==='castle-q'){const row=fr;board[row][3]=board[row][0];board[row][0]=null;}
+  if(piece[1]==='K'){castlingRights[piece[0]+'K']=false;castlingRights[piece[0]+'Q']=false;}
+  if(piece[1]==='R'){
+    if(fc===7)castlingRights[piece[0]+'K']=false;
+    if(fc===0)castlingRights[piece[0]+'Q']=false;
+  }
+}
+
+function executeMove(fr,fc,tr,tc,flag){
+  const piece=board[fr][fc];
+  const needPromo=flag==='promo'||flag==='promo-capture';
+  if(needPromo){
+    selected=null; validMoves=[];
+    showPromoModal(piece[0],fr,fc,tr,tc,flag);
+    return;
+  }
+  applyMove(fr,fc,tr,tc,flag,true);
+  recordMove(fr,fc,tr,tc,piece,flag);
+  lastMove={fr,fc,tr,tc};
+  selected=null; validMoves=[];
+  turn=turn==='w'?'b':'w';
+  flipTimer();
+  checkGameState();
+  renderBoard(); renderMoveList(); renderCaptured(); updateEval();
+  if(turn==='b'&&!gameOver) setTimeout(doBotMove,400);
+}
+
+function showPromoModal(color,fr,fc,tr,tc,flag){
+  const choices=['Q','R','B','N'];
+  const modal=document.getElementById('promo-modal');
+  const div=document.getElementById('promo-choices');
+  div.innerHTML='';
+  choices.forEach(ch=>{
+    const sq=document.createElement('div');
+    sq.className='promo-sq';
+    sq.textContent=PIECE_UNICODE[color+ch];
+    sq.onclick=()=>{
+      board[tr][tc]=color+ch; board[fr][fc]=null;
+      recordMove(fr,fc,tr,tc,color+'P',flag,ch);
+      lastMove={fr,fc,tr,tc};
+      turn=turn==='w'?'b':'w';
+      flipTimer();
+      modal.classList.remove('open');
+      checkGameState();
+      renderBoard(); renderMoveList(); renderCaptured(); updateEval();
+      if(turn==='b'&&!gameOver) setTimeout(doBotMove,400);
+    };
+    div.appendChild(sq);
+  });
+  modal.classList.add('open');
+}
+
+const files=['a','b','c','d','e','f','g','h'];
+function sq2an(r,c){return files[c]+(8-r);}
+
+function recordMove(fr,fc,tr,tc,piece,flag,promoTo){
+  const cap=flag==='capture'||flag==='promo-capture'||flag==='en-passant';
+  let san=sq2an(tr,tc);
+  if(piece[1]==='P'){if(cap)san=files[fc]+'x'+sq2an(tr,tc);}
+  else{san=(flag==='castle-k'?'O-O':flag==='castle-q'?'O-O-O':piece[1]+(cap?'x':'')+sq2an(tr,tc));}
+  if(promoTo)san+='='+promoTo;
+  moveHistory.push({san,color:piece[0],move:moveHistory.length+1});
+}
+
+function renderMoveList(){
+  const tbody=document.getElementById('move-tbody');
+  if(!tbody)return;
+  tbody.innerHTML='';
+  for(let i=0;i<moveHistory.length;i+=2){
+    const tr=document.createElement('tr');
+    const white=moveHistory[i], black=moveHistory[i+1];
+    tr.innerHTML=`<td class="move-num">${Math.floor(i/2)+1}.</td>
+      <td><span class="move-cell${i===moveHistory.length-1?' current':''}">${white.san}</span></td>
+      <td><span class="move-cell${black&&i+1===moveHistory.length-1?' current':''}">${black?black.san:''}</span></td>`;
+    tbody.appendChild(tr);
+  }
+  const tbl=document.querySelector('.move-list');
+  if(tbl)tbl.scrollTop=tbl.scrollHeight;
+}
+
+function renderCaptured(){
+  const cw=document.getElementById('cap-by-white');
+  const cb=document.getElementById('cap-by-black');
+  if(cw) cw.innerHTML=capturedByWhite.map(p=>`<span class="cap-piece">${PIECE_UNICODE[p]||''}</span>`).join('');
+  if(cb) cb.innerHTML=capturedByBlack.map(p=>`<span class="cap-piece">${PIECE_UNICODE[p]||''}</span>`).join('');
+}
+
+function checkGameState(){
+  const opp=turn;
+  let hasMove=false;
+  outer: for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    if(board[r][c]&&board[r][c][0]===opp&&getLegalMoves(r,c).length>0){hasMove=true;break outer;}
+  }
+  if(!hasMove){
+    gameOver=true; stopTimer();
+    if(isInCheck(opp)){
+      const winner=opp==='w'?'Black':'White';
+      setBanner(`Checkmate! ${winner} wins! 🏆`,'success');
+    } else {
+      setBanner('Stalemate — draw!','info');
+    }
+    return;
+  }
+  if(isInCheck(opp)) setBanner(`${opp==='w'?'White':'Black'} is in check!`,'danger');
+  else setBanner(`${turn==='w'?'White':'Black'} to move`,'info');
+}
+
+// ============================
+// BOT AI (minimax depth varies by level)
+// ============================
+function doBotMove(){
+  if(gameOver||turn!=='b')return;
+  const depth=[1,2,2,3][botLevel-1];
+  const move=getBotMove(depth);
+  if(!move){gameOver=true;setBanner('Black has no moves.','info');return;}
+  executeMove(move.fr,move.fc,move.tr,move.tc,move.flag);
+}
+
+function getBotMove(depth){
+  let best=null, bestVal=-Infinity;
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    if(!board[r][c]||board[r][c][0]!=='b')continue;
+    const mvs=getLegalMoves(r,c);
+    mvs.forEach(([tr,tc,flag])=>{
+      const save=JSON.parse(JSON.stringify(board));
+      const saveEP=enPassantTarget,saveCR=JSON.parse(JSON.stringify(castlingRights));
+      const saveCapW=[...capturedByWhite],saveCapB=[...capturedByBlack];
+      applyMove(r,c,tr,tc,flag,true);
+      const val=minimax(depth-1,'w',-Infinity,Infinity);
+      board=save;enPassantTarget=saveEP;castlingRights=saveCR;
+      capturedByWhite=saveCapW;capturedByBlack=saveCapB;
+      if(-val>bestVal){bestVal=-val;best={fr:r,fc:c,tr,tc,flag};}
+    });
+  }
+  return best;
+}
+
+function minimax(depth,color,alpha,beta){
+  if(depth===0)return evalBoard();
+  const opp=color==='w'?'b':'w';
+  let best=color==='w'?-Infinity:Infinity;
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    if(!board[r][c]||board[r][c][0]!==color)continue;
+    const mvs=getLegalMoves(r,c);
+    for(const [tr,tc,flag] of mvs){
+      const save=JSON.parse(JSON.stringify(board));
+      const saveEP=enPassantTarget,saveCR=JSON.parse(JSON.stringify(castlingRights));
+      const saveCapW=[...capturedByWhite],saveCapB=[...capturedByBlack];
+      applyMove(r,c,tr,tc,flag,false);
+      const val=minimax(depth-1,opp,alpha,beta);
+      board=save;enPassantTarget=saveEP;castlingRights=saveCR;
+      capturedByWhite=saveCapW;capturedByBlack=saveCapB;
+      if(color==='w'){best=Math.max(best,val);alpha=Math.max(alpha,val);}
+      else{best=Math.min(best,val);beta=Math.min(beta,val);}
+      if(beta<=alpha)break;
+    }
+  }
+  return best;
+}
+
+function evalBoard(){
+  const vals={P:100,N:320,B:330,R:500,Q:900,K:20000};
+  let score=0;
+  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+    const p=board[r][c];
+    if(!p)continue;
+    const v=vals[p[1]]||0;
+    score+=(p[0]==='w'?v:-v);
+    // simple position bonuses
+    if(p[1]==='P'){
+      const adv=p[0]==='w'?(6-r):(r-1);
+      score+=(p[0]==='w'?adv:-adv)*5;
+    }
+    if(p[1]==='N'||p[1]==='B'){
+      const center=(3.5-Math.abs(r-3.5))+(3.5-Math.abs(c-3.5));
+      score+=(p[0]==='w'?center:-center)*3;
+    }
+  }
+  return score+(Math.random()-.5)*[20,10,5,2][botLevel-1];
+}
+
+function updateEval(){
+  const score=evalBoard()/100;
+  const display=(score>=0?'+':'')+score.toFixed(1);
+  const el=document.getElementById('eval-score');
+  if(el)el.textContent=display;
+  const wPct=Math.min(90,Math.max(10,50+score*5));
+  const wb=document.getElementById('eval-white-bar');
+  const bb=document.getElementById('eval-black-bar');
+  if(wb)wb.style.width=wPct+'%';
+  if(bb)bb.style.width=(100-wPct)+'%';
+  const bestMoves=['e4 e5 Nf3','d4 d5 c4','Nf3 Nc6 d4','c4 e5 g3'];
+  const bl=document.getElementById('best-line');
+  if(bl)bl.textContent=bestMoves[Math.floor(Math.random()*bestMoves.length)];
+}
+
+// ============================
+// TIMER
+// ============================
+function startTimer(){
+  stopTimer();
+  timerInterval=setInterval(()=>{
+    if(gameOver){stopTimer();return;}
+    if(activeTimer==='w'){
+      timerWhite=Math.max(0,timerWhite-1);
+      if(timerWhite===0){gameOver=true;stopTimer();setBanner('Time out! Black wins! ⏱','danger');}
+    } else {
+      timerBlack=Math.max(0,timerBlack-1);
+      if(timerBlack===0){gameOver=true;stopTimer();setBanner('Time out! White wins! ⏱','success');}
+    }
+    updateTimerDisplay();
+  },1000);
+}
+function stopTimer(){clearInterval(timerInterval);}
+function flipTimer(){activeTimer=activeTimer==='w'?'b':'w';updateTimerDisplay();}
+function updateTimerDisplay(){
+  const fmt=s=>`${Math.floor(s/60)}:${(s%60).toString().padStart(2,'0')}`;
+  const wEl=document.getElementById('timer-white');
+  const bEl=document.getElementById('timer-black');
+  if(wEl){wEl.textContent=fmt(timerWhite);wEl.className='timer-pill'+(activeTimer==='w'?' active':'')+(timerWhite<30&&activeTimer==='w'?' low':'');}
+  if(bEl){bEl.textContent=fmt(timerBlack);bEl.className='timer-pill'+(activeTimer==='b'?' active':'')+(timerBlack<30&&activeTimer==='b'?' low':'');}
+}
+
+function setBanner(msg,type){
+  const b=document.getElementById('status-banner');
+  if(!b)return;
+  b.textContent=msg;
+  b.className='status-banner visible '+type;
+}
+
+// ============================
+// CONTROLS
+// ============================
+function newGame(){initBoard();}
+function flipBoard(){flipped=!flipped;renderBoard();}
+function undoMove(){
+  if(moveHistory.length===0)return;
+  // simple undo: restart and replay all but last 2
+  alert('Undo: Restarting — feature simplification for demo.');
+}
+function offerDraw(){
+  if(confirm('Offer draw to opponent?')){
+    gameOver=true;stopTimer();setBanner('Draw agreed! ½-½','info');
+  }
+}
+function resignGame(){
+  if(confirm('Resign this game?')){
+    gameOver=true;stopTimer();
+    setBanner(`${turn==='w'?'White':'Black'} resigned. ${turn==='w'?'Black':'White'} wins!`,'danger');
+  }
+}
+function copyPGN(){
+  const pgn=moveHistory.map((m,i)=>i%2===0?`${Math.floor(i/2)+1}. ${m.san}`:m.san).join(' ');
+  navigator.clipboard?.writeText(pgn);
+  alert('PGN copied!');
+}
+function setTimeControl(tc,label,el){
+  document.querySelectorAll('[id^="tc-"]').forEach(e=>e.classList.remove('active-mode'));
+  el.classList.add('active-mode');
+  const [min,inc]=tc.split('+').map(Number);
+  timerWhite=timerBlack=min*60;
+  updateTimerDisplay();
+}
+function startBotGame(lvl){botLevel=lvl;navigate('play');newGame();}
+function quickPair(){navigate('play');newGame();}
+
+// ============================
+// NAV + AUTH
+// ============================
+function doLogin(){document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block';initBoard();}
+function doLogout(){document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';stopTimer();}
+function navigate(p){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===p));
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+  const t=document.getElementById('page-'+p);if(t)t.classList.add('active');
+}
+document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=>navigate(n.dataset.page)));
+</script>
